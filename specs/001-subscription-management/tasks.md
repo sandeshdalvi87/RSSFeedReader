@@ -21,12 +21,12 @@ each story.
 
 **Purpose**: Create the backend and frontend projects and shared solution structure.
 
-- [ ] T001 Create the backend solution project in `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj`
-- [ ] T002 Create the Blazor WebAssembly project in `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj`
-- [ ] T003 [P] Create the backend test project in `backend/RSSFeedReader.Api.Tests/RSSFeedReader.Api.Tests.csproj`
+- [x] T001 Create the backend solution project in `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj`
+- [x] T002 Create the Blazor WebAssembly project in `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj`
+- [x] T003 [P] Create the backend test project in `backend/RSSFeedReader.Api.Tests/RSSFeedReader.Api.Tests.csproj`
   and the frontend test project in `frontend/RSSFeedReader.UI.Tests/RSSFeedReader.UI.Tests.csproj`
-- [ ] T004 [P] Add both application projects and the test project to `RSSFeedReader.sln`
-- [ ] T005 [P] Configure repository build settings and formatting configuration in `.editorconfig`
+- [x] T004 [P] Add both application projects and the test project to `RSSFeedReader.sln`
+- [x] T005 [P] Configure repository build settings and formatting configuration in `.editorconfig`
 
 ---
 
@@ -36,20 +36,20 @@ each story.
 
 **CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T006 Create the API application entry point and JSON API configuration in `backend/RSSFeedReader.Api/Program.cs`
-- [ ] T007 Configure backend fixed local port 5151 in `backend/RSSFeedReader.Api/Properties/launchSettings.json`
-- [ ] T008 Configure frontend fixed local port 5213 in `frontend/RSSFeedReader.UI/Properties/launchSettings.json`
-- [ ] T009 Configure the frontend API base URL in `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`
-- [ ] T010 Configure scoped HttpClient in `frontend/RSSFeedReader.UI/Program.cs`
-- [ ] T011 [P] Configure CORS for only the frontend origin in `backend/RSSFeedReader.Api/Program.cs`
-- [ ] T012 [P] Remove Blazor template demo pages `frontend/RSSFeedReader.UI/Pages/Home.razor`,
+- [x] T006 Create the API application entry point and JSON API configuration in `backend/RSSFeedReader.Api/Program.cs`
+- [x] T007 Configure backend fixed local port 5151 in `backend/RSSFeedReader.Api/Properties/launchSettings.json`
+- [x] T008 Configure frontend fixed local port 5213 in `frontend/RSSFeedReader.UI/Properties/launchSettings.json`
+- [x] T009 Configure the frontend API base URL in `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`
+- [x] T010 Configure scoped HttpClient in `frontend/RSSFeedReader.UI/Program.cs`
+- [x] T011 [P] Configure CORS for only the frontend origin in `backend/RSSFeedReader.Api/Program.cs`
+- [x] T012 [P] Remove Blazor template demo pages `frontend/RSSFeedReader.UI/Pages/Home.razor`,
   `frontend/RSSFeedReader.UI/Pages/Counter.razor`, and
   `frontend/RSSFeedReader.UI/Pages/Weather.razor`
-- [ ] T013 Update navigation for the subscription page in
+- [x] T013 Update navigation for the subscription page in
   `frontend/RSSFeedReader.UI/Layout/NavMenu.razor`
-- [ ] T014 Create the shared API response model for subscription URLs in
+- [x] T014 Create the shared API response model for subscription URLs in
   `backend/RSSFeedReader.Api/Models/Subscription.cs`
-- [ ] T015 Create the in-memory subscription service implementing
+- [x] T015 Create the in-memory subscription service implementing
   `SubscriptionSession.Subscriptions` from `data-model.md` in
   `backend/RSSFeedReader.Api/Services/SubscriptionService.cs`
 
@@ -66,24 +66,24 @@ fetching or reloading.
 
 ### Tests for User Story 1
 
-- [ ] T016 [P] [US1] Add contract tests for POST success and duplicate/invalid responses in
+- [x] T016 [P] [US1] Add contract tests for POST success and duplicate/invalid responses in
   `backend/RSSFeedReader.Api.Tests/SubscriptionContractTests.cs`
-- [ ] T017 [P] [US1] Add integration coverage for the add-subscription UI flow in
+- [x] T017 [P] [US1] Add integration coverage for the add-subscription UI flow in
   `frontend/RSSFeedReader.UI.Tests/SubscriptionPageTests.cs`
 
 ### Implementation for User Story 1
 
-- [ ] T018 [US1] Implement `Subscription.Url` trimming, absolute HTTP/HTTPS validation, and duplicate
+- [x] T018 [US1] Implement `Subscription.Url` trimming, absolute HTTP/HTTPS validation, and duplicate
   rules from `data-model.md` in `backend/RSSFeedReader.Api/Services/SubscriptionService.cs`
-- [ ] T019 [US1] Implement POST `/api/subscriptions` in
+- [x] T019 [US1] Implement POST `/api/subscriptions` in
   `backend/RSSFeedReader.Api/Program.cs` with 201, 400, and 409 outcomes
-- [ ] T020 [P] [US1] Create the frontend add-subscription request model in
+- [x] T020 [P] [US1] Create the frontend add-subscription request model in
   `frontend/RSSFeedReader.UI/Models/AddSubscriptionRequest.cs`
-- [ ] T021 [P] [US1] Create the frontend subscription API client in
+- [x] T021 [P] [US1] Create the frontend subscription API client in
   `frontend/RSSFeedReader.UI/Services/SubscriptionApiClient.cs`
-- [ ] T022 [US1] Add the subscription entry form and add action to
+- [x] T022 [US1] Add the subscription entry form and add action to
   `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
-- [ ] T023 [US1] Add clear validation feedback for blank, malformed, and duplicate submissions in
+- [x] T023 [US1] Add clear validation feedback for blank, malformed, and duplicate submissions in
   `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
 
 **Checkpoint**: User Story 1 is complete and independently testable.
@@ -100,19 +100,19 @@ to verify the session is empty.
 
 ### Tests for User Story 2
 
-- [ ] T024 [P] [US2] Add contract tests for GET with empty and populated collections in
+- [x] T024 [P] [US2] Add contract tests for GET with empty and populated collections in
   `backend/RSSFeedReader.Api.Tests/SubscriptionContractTests.cs`
-- [ ] T025 [P] [US2] Add integration coverage for populated and empty list states in
+- [x] T025 [P] [US2] Add integration coverage for populated and empty list states in
   `frontend/RSSFeedReader.UI.Tests/SubscriptionPageTests.cs`
 
 ### Implementation for User Story 2
 
-- [ ] T026 [US2] Implement GET `/api/subscriptions` in `backend/RSSFeedReader.Api/Program.cs`
-- [ ] T027 [US2] Return the `SubscriptionSession.Subscriptions` collection from `data-model.md`
+- [x] T026 [US2] Implement GET `/api/subscriptions` in `backend/RSSFeedReader.Api/Program.cs`
+- [x] T027 [US2] Return the `SubscriptionSession.Subscriptions` collection from `data-model.md`
   through `backend/RSSFeedReader.Api/Services/SubscriptionService.cs`
-- [ ] T028 [P] [US2] Add subscription-list rendering and loading state to
+- [x] T028 [P] [US2] Add subscription-list rendering and loading state to
   `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
-- [ ] T029 [P] [US2] Add the empty-subscriptions state to
+- [x] T029 [P] [US2] Add the empty-subscriptions state to
   `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
 
 **Checkpoint**: User Stories 1 and 2 work independently and share the same session foundation.
@@ -123,15 +123,15 @@ to verify the session is empty.
 
 **Purpose**: Final validation, formatting, and local MVP verification.
 
-- [ ] T030 [P] Format the backend and frontend projects and run source cleanup
-- [ ] T031 [P] Build the solution in `RSSFeedReader.sln`
-- [ ] T032 Run backend and frontend contract tests in `backend/RSSFeedReader.Api.Tests/`
-- [ ] T033 Verify clean routing and the removed template pages using
+- [x] T030 [P] Format the backend and frontend projects and run source cleanup
+- [x] T031 [P] Build the solution in `RSSFeedReader.sln`
+- [x] T032 Run backend and frontend contract tests in `backend/RSSFeedReader.Api.Tests/`
+- [x] T033 Verify clean routing and the removed template pages using
   `frontend/RSSFeedReader.UI/Pages/`
-- [ ] T034 Run the local end-to-end validation steps in
+- [x] T034 Run the local end-to-end validation steps in
   `specs/001-subscription-management/quickstart.md`
-- [ ] T035 [P] Review API and UI logs for actionable errors without exposing secrets or stack traces
-- [ ] T036 Update feature documentation in `specs/001-subscription-management/quickstart.md` if
+- [x] T035 [P] Review API and UI logs for actionable errors without exposing secrets or stack traces
+- [x] T036 Update feature documentation in `specs/001-subscription-management/quickstart.md` if
   local commands or ports differ from validation
 
 ---

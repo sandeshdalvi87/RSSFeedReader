@@ -1,0 +1,69 @@
+@page "/"
+@using RSSFeedReader.UI.Models
+@using RSSFeedReader.UI.Services
+@inject SubscriptionApiClient Api
+
+<h1>Subscriptions</h1>
+
+<EditForm Model="_request" OnSubmit="AddSubscriptionAsync">
+    <label for="subscription-url">Feed URL</label>
+    <InputText id="subscription-url" class="form-control" @bind-Value="_request.Url" />
+    <button type="submit" class="btn btn-primary mt-2">Add subscription</button>
+</EditForm>
+
+@if (!string.IsNullOrWhiteSpace(_message))
+{
+    <p class="@(_isError ? "text-danger" : "text-success") mt-2">@_message</p>
+}
+
+@if (_isLoading)
+{
+    <p>Loading subscriptions...</p>
+}
+else if (_subscriptions.Count == 0)
+{
+    <p>No subscriptions yet.</p>
+}
+else
+{
+    <ul>
+        @foreach (var subscription in _subscriptions)
+        {
+            <li>@subscription.Url</li>
+        }
+    </ul>
+}
+
+@code {
+    private AddSubscriptionRequest _request = new();
+    private IReadOnlyCollection<Subscription> _subscriptions = [];
+    private bool _isLoading = true;
+    private bool _isError;
+    private string? _message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadSubscriptionsAsync();
+    }
+
+    private async Task AddSubscriptionAsync()
+    {
+        _isError = false;
+        var result = await Api.AddAsync(_request.Url);
+        _isError = !result.Succeeded;
+        _message = result.Message;
+
+        if (result.Succeeded)
+        {
+            _request = new AddSubscriptionRequest(null);
+            await LoadSubscriptionsAsync();
+        }
+    }
+
+    private async Task LoadSubscriptionsAsync()
+    {
+        _isLoading = true;
+        _subscriptions = await Api.GetAllAsync();
+        _isLoading = false;
+    }
+}
